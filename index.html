@@ -2,12 +2,57 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d12">
+  <meta name="description" content="Paweł Micał’s interactive engineering portfolio. Inspect a turbofan cutaway, a caregiver alert prototype and experimental software.">
+  <link rel="canonical" href="https://pawelmical.me/">
   <title>Paweł Micał — Engineering portfolio</title>
-  <link rel="canonical" href="https://pawelmical.me/portfolio/">
-  <script>location.replace('/portfolio/' + location.search + location.hash)</script>
-  <meta http-equiv="refresh" content="0; url=/portfolio/">
+  <link rel="icon" href="/portfolio/assets/pm.svg">
+  <link rel="preload" href="/portfolio/assets/mona-sans-latin.v1.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="/portfolio/assets/index.js"></script>
+  <link rel="stylesheet" crossorigin href="/portfolio/assets/index.css">
 </head>
 <body>
-  <a href="/portfolio/">Open Paweł Micał’s engineering portfolio</a>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  </svg>
+  <header>
+    <h1><img src="/portfolio/assets/pm.svg" width="48" height="30" alt="">Paweł Micał</h1>
+    <nav aria-label="View">
+      <button id="gallery" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h4v14H2zm8 0h4v14h-4zm8 0h4v14h-4z"/></svg>Gallery</button>
+      <button id="focus" aria-pressed="false"><svg aria-hidden="true"><use href="#expand"/></svg>Focus</button>
+    </nav>
+    <div class="profiles">
+      <a href="https://www.linkedin.com/in/pawel-mical" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <a href="https://github.com/pawelmical" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <div class="room" aria-hidden="true"><div class="floor"></div></div>
+    <div id="track" role="region" aria-label="Engineering projects" tabindex="0"></div>
+    <div class="directions">
+      <button class="prev round" aria-label="Previous project"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button class="next round" aria-label="Next project"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <div class="dock" hidden>
+      <div class="tools" hidden>
+        <button id="pause" aria-label="Pause rotation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button>
+        <label for="throttle">Throttle</label>
+        <input type="range" min="0" max="100" value="18" id="throttle">
+        <output for="throttle">18%</output>
+        <button id="reset" aria-label="Reset engine view" title="Reset engine view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+      </div>
+      <a class="open" target="_blank" rel="noopener noreferrer">Open project <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+  </main>
+  <footer>
+    <div class="position"><span id="current">01</span><input class="meter" aria-label="Select project" type="range" min="1" step="1" value="1"><span id="count"></span></div>
+    <div id="hint"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 10h30M7 4l-6 6 6 6m18-12 6 6-6 6"/></svg><span>Drag to explore</span></div>
+    <button id="still" hidden>Pause motion</button>
+  </footer>
+  <p class="sr" role="status"></p>
+  <noscript>Enable JavaScript to explore the exhibits. <a href="https://github.com/pawelmical">View projects on GitHub</a></noscript>
 </body>
 </html>
