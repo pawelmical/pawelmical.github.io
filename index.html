@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090d12">
-  <meta name="description" content="Engineering and software projects by Paweł Micał, a high school student from Poland. Inspect a turbofan cutaway, a dementia caregiver alert and experimental software.">
+  <meta name="description" content="Engineering and software projects by Paweł Micał, a high school student from Poland. Inspect a turbofan cutaway, a dementia caregiver alert, a space weather prototype and experimental software.">
   <link rel="canonical" href="https://pawelmical.me/">
   <title>Paweł Micał — Engineering portfolio</title>
   <link rel="icon" href="/portfolio/assets/pm.svg">
@@ -37,7 +37,7 @@
       <h2 id="about-title">Behind the projects.</h2>
       <p class="lead">I’m Paweł Micał, a high school student from Poland. I learn by building: I pick a problem I don’t fully understand yet, make a version that runs, test it, and rework what fails.</p>
       <p>My main project, <a class="exhibit" href="./" data-root data-project="home">SafeHeimer<span class="sr"> (show in the exhibition)</span></a>, explores how technology can support caregivers of people living with dementia, starting with a simple question: how do you know when a door opens at night?</p>
-      <p>The other exhibits come from the same habit. <a class="exhibit" href="./" data-root data-project="fadec">FADEC Lab<span class="sr"> (show in the exhibition)</span></a> is an educational simulation of how a digital controller runs a turbofan. <a class="exhibit" href="./" data-root data-project="eye">SafeEye<span class="sr"> (show in the exhibition)</span></a> checks for sensitive text before it is pasted. <a class="exhibit" href="./" data-root data-project="relay">Agent Relay<span class="sr"> (show in the exhibition)</span></a> passes tasks and results between AI agents.</p>
+      <p>The other exhibits come from the same habit. <a class="exhibit" href="./" data-root data-project="fadec">FADEC Lab<span class="sr"> (show in the exhibition)</span></a> is an educational simulation of how a digital controller runs a turbofan. <a class="exhibit" href="./" data-root data-project="eye">SafeEye<span class="sr"> (show in the exhibition)</span></a> checks for sensitive text before it is pasted. <a class="exhibit" href="./" data-root data-project="relay">Agent Relay<span class="sr"> (show in the exhibition)</span></a> passes tasks and results between AI agents. <a class="exhibit" href="./" data-root data-project="helios">HELIOS<span class="sr"> (show in the exhibition)</span></a> explores how observations from multiple viewpoints could help us understand solar eruptions.</p>
       <p>I’m most interested in software engineering, intelligent systems, assistive technology, simulations, AI infrastructure and open source.</p>
       <div class="contact">
         <h3 class="field">Contact</h3>
@@ -55,12 +55,23 @@
       <button class="next round" aria-label="Next project"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
     <div class="dock" hidden>
-      <div class="tools" hidden>
+      <div class="tools" data-for="fadec" hidden>
         <button id="pause" aria-label="Pause rotation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button>
         <label for="throttle">Throttle</label>
         <input type="range" min="0" max="100" value="18" id="throttle">
         <output for="throttle">18%</output>
         <button id="reset" aria-label="Reset engine view" title="Reset engine view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+      </div>
+      <div class="tools" data-for="helios" hidden>
+        <button id="simulate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5L18 12 7 19Z"/></svg><span>Simulate CME</span></button>
+        <div class="travel"><span aria-hidden="true">Sun</span><input type="range" min="0" max="1000" value="0" id="travel" aria-label="Progress of the eruption from the Sun to Earth"><span aria-hidden="true">Earth</span></div>
+        <div class="viewpoints" role="group" aria-label="Viewpoint">
+          <button data-view="overview" aria-pressed="true">Overview</button>
+          <button data-view="l1" aria-pressed="false">L1</button>
+          <button data-view="l4" aria-pressed="false">L4</button>
+          <button data-view="l5" aria-pressed="false">L5</button>
+        </div>
+        <button id="helios-reset" aria-label="Reset demonstration" title="Reset demonstration"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
       </div>
       <a class="open" target="_blank" rel="noopener noreferrer">Open project <svg aria-hidden="true"><use href="#out"/></svg></a>
     </div>
